@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.*
+*.key
+*.pem
+.byoxgit/
+playwright-report/
+test-results/

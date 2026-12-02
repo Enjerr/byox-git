@@ -1,0 +1,18 @@
+{
+  "repo": "byox-git",
+  "purpose": "Build-Your-Own-Git content-addressable VCS with SHA-256 blobs, zlib compression, LCS line diff, branches, CLI & Web UI",
+  "verificationCommand": "node scripts/run-guardrails.ts && node --test tests/*.test.ts",
+  "uiRoutes": [
+    { "path": "/", "description": "Web VCS Explorer", "selectors": ["#vcs-status", "#commit-log", "#commit-btn"] },
+    { "path": "/api/status", "description": "Current branch and staged/working status", "selectors": [] },
+    { "path": "/api/log", "description": "Commit history log", "selectors": [] },
+    { "path": "/api/commit", "description": "Stage and commit workspace snapshot", "selectors": [] },
+    { "path": "/api/diff", "description": "Unified line diff between latest commits", "selectors": [] }
+  ],
+  "features": [
+    { "id": "vcs-objects", "name": "SHA-256 Object Store & Zlib Codec", "module": "src/core/objects.ts", "entrypoint": "hashGitObject", "tests": "tests/core.test.ts" },
+    { "id": "vcs-diff", "name": "LCS Unified Line Diff", "module": "src/core/diff.ts", "entrypoint": "computeLineDiff", "tests": "tests/core.test.ts" },
+    { "id": "vcs-engine", "name": "Repository Engine (Commit/Branch/Checkout)", "module": "src/core/repository.ts", "entrypoint": "VcsEngine", "tests": "tests/core.test.ts" },
+    { "id": "vcs-fs-adapter", "name": "Filesystem .byoxgit Adapter", "module": "src/adapters/fs-store.ts", "entrypoint": "FsObjectStorage", "tests": "tests/fs-adapter.test.ts" }
+  ]
+}
